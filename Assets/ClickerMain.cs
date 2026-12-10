@@ -26,12 +26,13 @@ public class ClickerMain : MonoBehaviour
     }
     void updateText()
     {
-        moneyText.text = "" + GameData.Jobs;
+        moneyText.text = "" + Mathf.FloorToInt(GameData.Jobs);
     }
     public void ClickJob(){
-        Debug.Log(GameData.Jobs);
+        //Debug.Log(GameData.Jobs);
         GameData.Jobs += GameData.cps * GameData.multiplier;
-        Debug.Log(GameData.Jobs);
+        updateText();
+        //Debug.Log(GameData.Jobs);
     }
     
 }
