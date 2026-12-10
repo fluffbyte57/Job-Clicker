@@ -5,22 +5,33 @@ using Unity.VisualScripting;
 public class ClickerMain : MonoBehaviour
 {
     public TMP_Text moneyText;
-    public int Jobs = 0;
-    public int cps = 1;
-    public int multiplier1 = 1;
-
+    //[SerializeField] float Jobs = GameData.Jobs;
+    //[SerializeField] float cps = GameData.cps;
+    //[SerializeField] float multiplier = GameData.multiplier;
+    //[SerializeField] bool isACon = GameData.isAutoClickUnlocked;
 
     void Start()
     {
         updateText();
     }
 
+    void Update()
+    {
+        if (GameData.isAutoClickUnlocked)
+        {
+            GameData.Jobs += GameData.cps * GameData.multiplier * Time.deltaTime;
+            updateText();
+        }
+        
+    }
     void updateText()
     {
-        moneyText.text = "Jobs: " + Jobs;
+        moneyText.text = "" + GameData.Jobs;
     }
-    public void AddClick(){
-        Jobs += cps * multiplier1;
-        updateText();
+    public void ClickJob(){
+        Debug.Log(GameData.Jobs);
+        GameData.Jobs += GameData.cps * GameData.multiplier;
+        Debug.Log(GameData.Jobs);
     }
+    
 }
